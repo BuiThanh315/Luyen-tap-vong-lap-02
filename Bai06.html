@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Title</title>
+</head>
+<body>
+
+</body>
+<script>
+  document.write("<pre>");
+  for (let y = 15; y > -15; y--) {
+    for (let x = -30; x < 30; x++) {
+      let x_coord = x * 0.04;
+      let y_coord = y * 0.11;
+      let formula = Math.pow(x_coord * x_coord + y_coord * y_coord - 1, 3)
+              - x_coord * x_coord * Math.pow(y_coord, 3);
+      if (formula <= 0) {
+        document.write("*");
+      } else {
+        document.write(" ");
+      }
+    }
+    document.writeln("");
+  }
+  document.write("</pre>");
+</script>
+</html>

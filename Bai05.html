@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Title</title>
+</head>
+<style>
+  table{
+    width: 400px;
+  }
+</style>
+<body>
+<table>
+  <tr>
+    <td><label for="tienGoc">Tiền gốc (VND)</label></td>
+    <td><input type="text" id="tienGoc"></td>
+  </tr>
+  <tr>
+    <td><label for="thang">Số tháng vay</label></td>
+    <td><input type="text" id="thang"></td>
+  </tr>
+  <tr>
+    <td><label for="laiSuat">Lãi suất hàng tháng (%)</label></td>
+    <td><input type="text" id="laiSuat"></td>
+  </tr>
+  <tr>
+    <td><button type="button" onclick="tinh()">Tính</button></td>
+  </tr>
+  <tr>
+    <td><p id="outPut"></p> </td>
+  </tr>
+</table>
+</body>
+<script>
+  function tinh(){
+    let tienGoc = parseFloat(document.getElementById("tienGoc").value);
+    let thang = parseInt(document.getElementById("thang").value);
+    let laiSuat = parseFloat(document.getElementById("laiSuat").value);
+    let ketqua = tienGoc;
+    let tienLai = 0;
+
+    for (let i = 0; i < thang; i++) {
+      ketqua = ketqua + (ketqua*laiSuat);
+    }
+    tienLai = ketqua - tienGoc;
+    document.getElementById("outPut").innerHTML = "Tổng tiền lãi: " + tienLai + "VND";
+  }
+</script>
+</html>
